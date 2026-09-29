@@ -29,39 +29,6 @@ Python, pandas, NumPy, yfinance, PostgreSQL, SQLAlchemy, scikit-learn, FastAPI, 
 
 Data comes from Yahoo Finance and is loaded into PostgreSQL by the scripts in `src/ingestion`. `src/features` calculates ratios, technical indicators and scores. `src/intelligence` turns those numbers into text, warnings and comparisons, and `src/ml` holds the anomaly detection. The API (`src/api`) and the Streamlit app (`app/`) both read from the database.
 
-## Running it locally
-
-You need Python 3.12 and PostgreSQL. I use Docker for the database.
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Copy `.env.example` to `.env` and set a password, then:
-
-```bash
-docker compose -f docker/docker-compose.yml --env-file .env up -d
-python scripts/run_pipeline.py init-db
-python scripts/run_pipeline.py full
-streamlit run app/dashboard.py
-```
-
-The first `full` run takes 15-25 minutes because it downloads everything. After that, `python scripts/run_pipeline.py daily` refreshes prices and scores.
-
-Other things you can run:
-
-```bash
-uvicorn src.api.main:app --reload      # API docs at /docs
-python scripts/show_insight.py TCS.NS  # one company in the terminal
-python -m pytest tests
-```
-
-## Deploying
-
-I planned it for free hosting: Neon for the database, GitHub Actions for the daily update and Streamlit Community Cloud for the app. The steps are in [docs/deployment.md](docs/deployment.md).
-
 ## Things to keep in mind
 
 - The data is from Yahoo Finance, which is unofficial, so there are gaps and delays sometimes.
