@@ -10,7 +10,7 @@ import streamlit as st  # noqa: E402
 from app import ui  # noqa: E402
 from app.views import compare, company, explore, finder, home, learn  # noqa: E402
 
-st.set_page_config(page_title="Equity Scorecard", page_icon=":bar_chart:", layout="wide",
+st.set_page_config(page_title="EquityIQ", page_icon=":bar_chart:", layout="wide",
                    initial_sidebar_state="collapsed")
 
 VIEWS = {"Home": home.render, "Find stocks": finder.render, "Explore industries": explore.render,

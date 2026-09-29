@@ -109,8 +109,8 @@ def inject_css() -> None:
 
 def topbar(as_of: str, n_companies: int) -> None:
     st.markdown(
-        f"""<div class="topbar"><div class="brand"><div class="logo">EQ</div><div>
-        <div class="brand-name">Equity Scorecard</div>
+        f"""<div class="topbar"><div class="brand"><div class="logo">IQ</div><div>
+        <div class="brand-name">EquityIQ</div>
         <div class="brand-tag">Understand any Indian stock in plain English</div></div></div>
         <div class="chips"><span class="chip">{n_companies} companies</span>
         <span class="chip">Data as of {as_of}</span><span class="chip">Scores vs sector peers</span>

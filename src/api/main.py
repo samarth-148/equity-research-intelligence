@@ -13,7 +13,7 @@ from src.intelligence.glossary import METRICS, TERMS, describe_metric
 from src.intelligence.insights import get_insight
 from src.intelligence.screening import PRESETS, Criteria, apply_criteria, diagnose
 
-app = FastAPI(title="Institutional Equity AI", version="0.3.0",
+app = FastAPI(title="EquityIQ API", version="0.3.0",
               description="Pillar scores, risk flags and plain-English insights for NSE equities. Not investment advice.")
 
 

@@ -1,4 +1,4 @@
--- Institutional Equity AI: core schema (idempotent; safe to re-run)
+-- EquityIQ: core schema (idempotent; safe to re-run)
 
 -- 1. Companies Master Table
 CREATE TABLE IF NOT EXISTS companies (

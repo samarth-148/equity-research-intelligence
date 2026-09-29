@@ -1,6 +1,8 @@
-# Equity Research Intelligence
+<!-- @format -->
 
-A college project where I try to make stock analysis easier to understand. It pulls data for about 116 large Indian companies (NSE), calculates the usual ratios, scores each company against others in the same sector, and explains the result in simple sentences.
+# EquityIQ
+
+Equity Research Intelligence for Indian stocks. A college project where I try to make stock analysis easier to understand. It pulls data for about 116 large Indian companies (NSE), calculates the usual ratios, scores each company against others in the same sector, and explains the result in simple sentences.
 
 ## Why
 
@@ -24,10 +26,6 @@ So the goal was a tool that does the boring part (collecting data, calculating r
 ## Built with
 
 Python, pandas, NumPy, yfinance, PostgreSQL, SQLAlchemy, scikit-learn, FastAPI, Streamlit, Plotly, pytest, Docker and GitHub Actions.
-
-## How it's put together
-
-Data comes from Yahoo Finance and is loaded into PostgreSQL by the scripts in `src/ingestion`. `src/features` calculates ratios, technical indicators and scores. `src/intelligence` turns those numbers into text, warnings and comparisons, and `src/ml` holds the anomaly detection. The API (`src/api`) and the Streamlit app (`app/`) both read from the database.
 
 ## Things to keep in mind
 

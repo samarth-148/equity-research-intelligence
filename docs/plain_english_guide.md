@@ -1,4 +1,4 @@
-# The Equity Scorecard in Plain English
+# EquityIQ in Plain English
 
 *A guide for someone who has never studied finance. No jargon is used before it is explained.*
 
