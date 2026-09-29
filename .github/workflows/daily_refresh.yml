@@ -1,0 +1,32 @@
+# Refreshes the hosted database automatically (works even when your PC is off).
+# Weekdays 19:00 IST (13:30 UTC): prices, technicals, valuation, scores, snapshot.
+# 1st of each month: full refresh incl. annual statements.
+# Add the repository secret DATABASE_URL (Settings > Secrets and variables > Actions) using the OWNER connection string.
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "30 13 * * 1-5"
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily or full"
+        default: "daily"
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run pipeline
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 3 1 * *' && 'full') || 'daily' }}
+        run: python scripts/run_pipeline.py "$MODE"
