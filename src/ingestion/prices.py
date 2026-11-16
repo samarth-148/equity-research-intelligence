@@ -105,8 +105,14 @@ def fetch_and_store_daily_prices() -> int:
 
     prices = pd.concat(frames, ignore_index=True).drop_duplicates(["ticker", "trade_date"], keep="last")
     records = df_to_records(prices)
-    with engine.begin() as conn:
-        conn.execute(UPSERT_PRICES, records)
+    # with engine.begin() as conn:
+    #     conn.execute(UPSERT_PRICES, records)
+
+    CHUNK = 2000
+    for i in range(0, len(records), CHUNK):
+        with engine.begin() as conn:
+         conn.execute(UPSERT_PRICES, records[i:i + CHUNK])
+
     logger.info("Upserted %d price rows for %d tickers.", len(records), prices["ticker"].nunique())
     return len(records)
 

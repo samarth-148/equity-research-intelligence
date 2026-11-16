@@ -18,6 +18,28 @@ VIEWS = {"Home": home.render, "Find stocks": finder.render, "Explore industries"
 ui.PAGES[:] = list(VIEWS)
 
 st.session_state.setdefault("page", "Home")
+
+
+def apply_deep_link() -> None:
+    """Open a specific screen from the URL, e.g. ?page=Company report&ticker=TCS.NS&tab=Financials.
+    Runs once per browser session so it never fights with the user's own navigation."""
+    if st.session_state.get("_deep_link_done"):
+        return
+    st.session_state["_deep_link_done"] = True
+    params = st.query_params
+    if params.get("page") in VIEWS:
+        st.session_state["page"] = params["page"]
+    if params.get("ticker"):
+        st.session_state["company_ticker"] = params["ticker"].upper()
+    if params.get("a") and params.get("b"):
+        st.session_state["cmp_a"], st.session_state["cmp_b"] = params["a"].upper(), params["b"].upper()
+    if params.get("tab"):
+        st.session_state["company_tab"] = params["tab"]
+    if params.get("preset") in finder.PRESETS:
+        finder.apply_preset(params["preset"])
+
+
+apply_deep_link()
 ui.inject_css()
 snap = ui.snapshot()
 ui.topbar(pd.to_datetime(ui.cached("latest_price_date")).strftime("%d %b %Y"), len(snap))

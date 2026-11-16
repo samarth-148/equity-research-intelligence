@@ -50,9 +50,13 @@ def render() -> None:
             st.subheader(r["company_name"])
             st.caption(f"{r['sector']} > {r['industry']} | {r['cap_category']}-cap")
             m1, m2, m3 = st.columns(3)
-            m1.metric("Price (Rs)", f"{r['last_close']:,.1f}", None if pd.isna(r["day_change_pct"]) else f"{r['day_change_pct']:+.1f}%")
-            m2.metric("Market cap", f"Rs {ui.crore(r['market_cap'])} cr")
-            m3.metric("Score", "n/a" if pd.isna(r["overall_score"]) else f"{r['overall_score']:.0f}/100")
+            change = "" if pd.isna(r["day_change_pct"]) else f"{r['day_change_pct']:+.1f}% today"
+            with m1:
+                ui.kpi("Price (Rs)", f"{r['last_close']:,.1f}", change)
+            with m2:
+                ui.kpi("Market cap", f"{ui.crore(r['market_cap'])}", "Rs crore")
+            with m3:
+                ui.kpi("Score", "n/a" if pd.isna(r["overall_score"]) else f"{r['overall_score']:.0f}/100", "vs sector peers")
             if not pd.isna(r["risk_flags"]):
                 st.warning(ui.pretty_flags(r["risk_flags"]))
             st.button("Open full report", key=f"cmp_open_{r['ticker']}", on_click=ui.go_to, args=("Company report", r["ticker"]))

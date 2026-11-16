@@ -26,8 +26,20 @@ def build_url() -> URL:
 
 DATABASE_URL = build_url()
 
-engine = create_engine(DATABASE_URL, echo=False, pool_pre_ping=True, pool_recycle=300)
-
+engine = create_engine(
+    DATABASE_URL,
+    echo=False,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    executemany_mode="values_plus_batch",
+    executemany_batch_page_size=1000,
+    connect_args={
+        "keepalives": 1,
+        "keepalives_idle": 30,
+        "keepalives_interval": 10,
+        "keepalives_count": 5,
+    },
+)
 SCHEMA_FILE = settings.PROJECT_ROOT / "sql" / "schema.sql"
 
 

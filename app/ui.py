@@ -10,15 +10,16 @@ import plotly.io as pio  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from src.api import queries  # noqa: E402
+from src.features.scoring import EARNINGS_DERIVED  # noqa: E402
 from src.intelligence.glossary import (  # noqa: E402
-    METRICS, describe_metric, format_value, is_missing, rating_emoji,
+    METRICS, NA, NEUTRAL, POOR, describe_metric, format_value, is_missing, rating_emoji,
 )
 
 PAGES: list[str] = []  # filled by dashboard.py
 PILLAR_LABELS = {"profitability_score": "Profitability", "growth_score": "Growth",
                  "financial_health_score": "Financial health", "valuation_score": "Value (cheapness)",
                  "momentum_score": "Price momentum"}
-FLAG_LABELS = {"negative_equity": "Owes more than it owns", "earnings_spike": "One-off profit jump?",
+FLAG_LABELS = {"negative_equity": "Owes more than it owns", "earnings_spike": "Possible one-off profit jump",
                "loss_making": "Lost money last year", "negative_fcf": "Burned cash last year",
                "high_leverage": "Heavy debt", "weak_interest_cover": "Struggles to cover interest"}
 SIZE_HELP = ("Large = about Rs 90,000 crore and above (biggest, usually steadiest). Mid = Rs 30,000-90,000 crore. "
@@ -232,10 +233,21 @@ def clickable_table(df: pd.DataFrame, tickers: list[str], key: str, column_confi
 
 # ------------------------------------------------------------------ reusable widgets
 def rating_table(row: pd.Series, keys: list[str]) -> pd.DataFrame:
-    """Traffic-light table: green/yellow/red + value + one-sentence plain-English meaning."""
+    """Traffic-light table: green/yellow/red + value + one-sentence plain-English meaning.
+
+    Ratings follow the risk flags, so the table never shows a green light for a number the score itself ignores."""
+    raw_flags = row.get("risk_flags")
+    flags = set() if raw_flags is None or pd.isna(raw_flags) else set(str(raw_flags).split(";"))
     rows = []
     for k in keys:
         d = describe_metric(k, row.get(k), row.get("sector"), row.get("sector_median_pe"))
+        if "negative_equity" in flags and k in ("roe", "pb_ratio", "debt_to_equity", "book_value_ps"):
+            d["rating"] = POOR if k == "debt_to_equity" else NA
+            d["value_text"] = "n/a"
+            d["sentence"] = "Not meaningful: the company owes more than it owns (negative equity)."
+        elif "earnings_spike" in flags and k in EARNINGS_DERIVED and not is_missing(row.get(k)):
+            d["rating"] = NEUTRAL
+            d["sentence"] += " Treat with care: profit jumped far more than sales, so this may be a one-off and is left out of the score."
         rows.append({"": rating_emoji(d["rating"]), "Measure": d["label"], "Value": d["value_text"],
                      "What it means": d["sentence"]})
     return pd.DataFrame(rows)

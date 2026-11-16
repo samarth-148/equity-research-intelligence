@@ -247,7 +247,9 @@ def render() -> None:
         st.warning("**Watch out:** " + ui.pretty_flags(row["risk_flags"]) + ". See the Summary tab for details.")
 
     prices = ui.cached("price_history", ticker, 400)
-    tabs = st.tabs(["Summary", "Price chart", "Financials", "Ratios over time", "Peers"])
+    tab_names = ["Summary", "Price chart", "Financials", "Ratios over time", "Peers"]
+    wanted = st.session_state.pop("company_tab", None)   # only set by a deep link such as ?tab=Financials
+    tabs = st.tabs(tab_names, default=wanted if wanted in tab_names else None)
     with tabs[0]:
         summary_tab(row, insight_for(ticker), prices)
     with tabs[1]:

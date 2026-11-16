@@ -68,3 +68,16 @@ def test_theme_palettes_are_complete_and_dark_charts_use_light_text():
     assert set(ui.PALETTES["light"]) == set(ui.PALETTES["dark"])
     assert ui.pio.templates["equity_dark"].layout.font.color != ui.pio.templates["equity_light"].layout.font.color
     assert ui.current_theme() in ("light", "dark")
+
+
+def test_health_table_never_shows_green_for_numbers_the_score_ignores():
+    import pandas as pd
+    from app import ui
+    row = pd.Series({"sector": "Communication Services", "risk_flags": "negative_equity;earnings_spike",
+                     "pe_ratio": 4.2, "net_margin": 0.77, "roe": None, "debt_to_equity": None,
+                     "sector_median_pe": 26.0})
+    table = ui.rating_table(row, ["pe_ratio", "net_margin", "roe", "debt_to_equity"]).set_index("Measure")
+    green = ui.rating_emoji("good")
+    assert green not in table[""].tolist()
+    assert "one-off" in table.loc["P/E ratio", "What it means"]
+    assert "negative equity" in table.loc["ROE", "What it means"]

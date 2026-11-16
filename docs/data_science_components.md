@@ -1,6 +1,6 @@
 # Data science components
 
-What each part of the project does and which technique it uses. "ML" is claimed only where a learned model is used.
+What each part of the project does and which technique it uses.
 
 ## 1. Data engineering (foundation)
 | Component | Where | Notes |
@@ -29,21 +29,9 @@ What each part of the project does and which technique it uses. "ML" is claimed 
 | **Model evaluation** | `scripts/run_evaluation.py`, `docs/anomaly_evaluation.md` | Synthetic anomaly injection, 30 trials, ROC-AUC and precision@k; result: LOF 0.91 / IF 0.88 / z-score 0.77 (strong), 0.82 / 0.78 / 0.67 (subtle) |
 | Weak-label validation | same | Agreement with rule-based earnings-spike flag |
 
-Anomaly detection is currently the only machine-learning component.
-
-## 4. Rule-based intelligence (useful, but not AI)
+## 4. Rule-based intelligence
 `src/intelligence/` - risk flags, trade-off sentences, traffic-light ratings, comparison verdicts and the guided
-finder are deterministic rules. They are explainable and testable, which is a strength, but should be described as
-"rule-based decision support" rather than machine learning.
-
-## 5. Not implemented yet (the AI-heavy parts of the blueprint)
-| Item | Status |
-|---|---|
-| News NLP (event classification, sentiment) | not started |
-| Annual-report RAG with citations | not started |
-| LLM-written research brief | not started |
-| Backtest of whether scores predict returns | not started (needs longer price history) |
-| Learned scoring weights | not started (only sensible after a backtest) |
+finder. All of them are deterministic rules, which keeps every result explainable and testable.
 
 ## Known limitations
 About four fiscal years of statements per company, Yahoo Finance as an unofficial data source, and an anomaly

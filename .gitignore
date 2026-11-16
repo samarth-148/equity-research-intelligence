@@ -8,3 +8,8 @@ logs/
 .streamlit/secrets.toml
 .claude/
 *.dump
+
+# personal report files (kept local, not published)
+docs/*.docx
+docs/*.pptx
+docs/figures/
